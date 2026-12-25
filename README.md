@@ -1,25 +1,31 @@
-# -Financial-Sales-Dashboard-📊 Financial & Sales Executive Dashboard (Power BI)
+📈 Marketing & Campaign ROI Executive Dashboard (Power BI)
 
 
 📌 Project Overview
 
-An interactive Financial & Sales Executive Dashboard built in Microsoft Power BI to track global revenue, profitability, segment performance, and year-over-year (YoY) business growth.
+An end-to-end Business Intelligence dashboard built in Microsoft Power BI to evaluate multi-channel D2C marketing performance, customer acquisition efficiency, and full-funnel conversion metrics across 2025–2026.
 
 🎯 Key Business Metrics (DAX Measures)
 
-• Total Sales: SUM(financials[Sales]) → $118.73M
-• Total Profit: SUM(financials[Profit]) → $16.89M
-• Overall Profit Margin %: DIVIDE([Total Profit], [Total Sales], 0) → 14.23%
-• Segment Contribution (CALCULATE & ALL): Government segment drives $52.50M in sales (44.22% of total revenue) with a 21.69% profit margin.
-• Time Intelligence (SAMEPERIODLASTYEAR): Built PY Sales and YoY Growth % using a dedicated CALENDARAUTO() Date Table.
+• Total Ad Spend: Total Spend = SUM(Fact_Marketing[Ad_Spend_INR]) → ₹3.00M
+• Total Revenue: Total Revenue = SUM(Fact_Marketing[Revenue_INR]) → ₹56.58M
+• Return on Ad Spend (ROAS): ROAS = DIVIDE([Total Revenue], [Total Spend], 0) → 18.87x
+• Customer Acquisition Cost (CAC): CAC = DIVIDE([Total Spend], SUM(Fact_Marketing[New_Customers]), 0) → ₹95.13
+• Conversion Rate %: Conversion Rate % = DIVIDE(SUM(Fact_Marketing[New_Customers]), SUM(Fact_Marketing[Leads]), 0)
 
-🛠️ Technical Workflow
+🛠️ Technical Workflow & Data Model
 
-1. Power Query (ETL): Audited data types, checked column quality, removed duplicate tables, and created custom Profit Margin % columns.
-2. Data Modeling (Star Schema): Established a 1-to-Many relationship between Date Table[Date] and financials[Date].
-3. Executive Storytelling: Designed KPI cards, dynamic Segment dropdown slicers, country-wise revenue charts, and monthly profit trends.
+1. Power Query (ETL): Promoted headers (Use First Row as Headers), standardized date data types, and audited column quality across multi-sheet tables.
+2. Data Modeling (Snowflake Schema): Connected Dim_Channel → Dim_Campaign → Fact_Marketing alongside a custom CALENDAR Date Table using 1-to-Many relationships.
+3. Visual Storytelling: Designed Executive KPI cards, a 4-stage Conversion Funnel (Impressions → Clicks → Leads → New Customers), channel ROAS comparisons, and interactive dropdown slicers.
 
-📂 Repository Contents
+💡 Key Analytical Insights
 
-• Financial_Executive_Dashboard.pbix — Interactive Power BI Desktop report
-• screenshots/ — Segment-wise dashboard views and Star Schema Model View
+• Email & WhatsApp Retargeting achieved the highest return at 76.55x ROAS and lowest CAC (₹24.05), driven by Cart Abandonment Recovery.
+• Google Search Ads generated the highest total revenue (₹34.35M) with a 27.41x ROAS.
+• Meta Ads (Instagram & Facebook) drove ₹10.52M in revenue at 8.72x ROAS.
+
+📂 Repository Files
+
+• MAFKRTING PBI.pbix — Interactive Power BI Desktop report
+• Screenshots covering Overall, Meta Ads, Google Search Ads, YouTube Ads, Retargeting, and Snowflake Schema Model View
